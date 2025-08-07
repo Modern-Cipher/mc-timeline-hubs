@@ -1,0 +1,153 @@
+// Helper function to calculate future dates
+const addDays = (date, days) => {
+    const result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+};
+// Define the project start date
+const projectStartDate = new Date('2025-08-07T09:00:00Z');
+// COMPLETE & UPDATED DATA: Statuses are 'finish', 'ongoing', 'pending'
+const hardcodedTasks = [
+    { id: 'task-1', title: 'Week 1: Project Planning', date: addDays(projectStartDate, 7), status: 'ongoing', description: 'Define project scope, goals, deliverables, and timeline. Assign team roles.', remarks: 'Initial planning session scheduled.', media_url: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1740', comments: [{ author: 'Client', text: 'Please ensure mobile responsiveness is a top priority.', timestamp: '2025-08-08T10:30:00Z' }, { author: 'Developer', text: 'Noted. We will follow a mobile-first approach for all components.', timestamp: '2025-08-08T11:00:00Z' }], hasNewComments: true },
+   
+    { id: 'task-2', title: 'Week 2: Prototyping & Setup', date: addDays(projectStartDate, 14), status: 'pending', description: 'Create design mockups/prototypes. Set up hosting, domain, and purchase necessary API subscriptions.', remarks: 'Awaiting final approval on design direction.', media_url: 'https://images.unsplash.com/photo-1559028006-44a3a5f04828?auto=format&fit=crop&q=80&w=1740', comments: [{ author: 'Client', text: 'The blue gradient looks great. Let\'s use that for all primary call-to-action buttons.', timestamp: '2025-08-15T14:00:00Z' }], hasNewComments: false },
+   
+    { id: 'task-3', title: 'Weeks 3-4: Development Phase 1 (Frontend)', date: addDays(projectStartDate, 28), status: 'pending', description: 'Code the main user interface and client-side logic for the website.', remarks: 'Core component library selected.', media_url: 'https://images.unsplash.com/photo-1542831371-29b04d1de355?auto=format&fit=crop&q=80&w=1740', comments: [], hasNewComments: false },
+   
+    { id: 'task-4', title: 'Weeks 5-6: Development Phase 2 (Backend & AI)', date: addDays(projectStartDate, 42), status: 'pending', description: 'Develop server-side logic and integrate the AI API.', remarks: 'API documentation under review.', media_url: null, comments: [{ author: 'Developer', text: 'Encountered a rate limit issue with the API during initial tests. Investigating workarounds.', timestamp: '2025-09-10T15:20:00Z' }], hasNewComments: false },
+   
+    { id: 'task-5', title: 'Week 7: Development Phase 3 (User Backend)', date: addDays(projectStartDate, 49), status: 'pending', description: 'Implement user authentication, profiles, and other user-specific backend features.', remarks: 'Database schema being finalized.', media_url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=1634', comments: [{ author: 'Client', text: 'Can we add Google Sign-In as an authentication option?', timestamp: '2025-09-18T13:00:00Z' }, { author: 'Developer', text: 'Good idea. Adding it to the feature list. This will extend the backend work slightly.', timestamp: '2025-09-18T14:15:00Z' }], hasNewComments: true },
+   
+    { id: 'task-6', title: 'Week 8: Testing, Changes & Deployment', date: addDays(projectStartDate, 56), status: 'pending', description: 'Conduct final testing, implement requested changes, and deploy the application to production.', remarks: 'Awaiting completion of all development phases.', media_url: null, comments: [{ author: 'Developer', text: 'Test plan is ready and will be executed once development is complete.', timestamp: '2025-09-20T09:00:00Z' }], hasNewComments: false }
+];
+gsap.registerPlugin(ScrollTrigger);
+AOS.init({ once: true, duration: 800 });
+const timelineContainer = document.getElementById('timeline-container');
+const imageModal = document.getElementById('image-modal');
+const closeModalBtn = document.getElementById('close-modal');
+// --- Modal and Comments Functions ---
+function displayComments(taskId) {
+    const task = hardcodedTasks.find(t => t.id === taskId);
+    const commentsList = document.getElementById('comments-list');
+    commentsList.innerHTML = '';
+    if (task && task.comments && task.comments.length > 0) {
+        task.comments.forEach(comment => {
+            const commentDate = new Date(comment.timestamp);
+            const formattedTimestamp = `${commentDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${commentDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+            const isClient = comment.author === 'Client';
+            const commentEl = document.createElement('div');
+            commentEl.className = `comment-bubble ${isClient ? 'client-comment' : 'dev-comment'}`;
+            commentEl.innerHTML = `<p class="font-bold text-sm">${comment.author}</p><p class="text-base break-words">${comment.text}</p><p class="text-xs text-right opacity-70 mt-1">${formattedTimestamp}</p>`;
+            commentsList.appendChild(commentEl);
+        });
+    } else {
+        commentsList.innerHTML = '<p class="text-center text-gray-500">No comments on this task yet.</p>';
+    }
+}
+function openModal(imageSrc, taskId) {
+    const modalImage = document.getElementById('modal-image');
+    const noImagePlaceholder = document.getElementById('no-image-placeholder');
+    if (imageSrc) {
+        modalImage.src = imageSrc;
+        modalImage.classList.remove('hidden');
+        noImagePlaceholder.classList.add('hidden');
+    } else {
+        modalImage.src = '';
+        modalImage.classList.add('hidden');
+        noImagePlaceholder.classList.remove('hidden');
+    }
+    displayComments(taskId);
+    imageModal.classList.remove('hidden');
+    imageModal.classList.add('flex');
+}
+function closeModal() {
+    imageModal.classList.add('hidden');
+    imageModal.classList.remove('flex');
+}
+closeModalBtn.addEventListener('click', closeModal);
+// --- Main Timeline Builder and Animation Function ---
+function buildAndAnimateTimeline() {
+    const today = new Date();
+    document.getElementById('current-date-ph').textContent = `${today.toLocaleString('en-US', { timeZone: 'Asia/Manila', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })} PHT`;
+    hardcodedTasks.sort((a, b) => new Date(a.date) - new Date(b.date));
+    timelineContainer.innerHTML = '';
+    hardcodedTasks.forEach((task, index) => {
+        const isOdd = index % 2 === 0;
+        let statusIconHtml = task.status === 'finish' ? '<i class="fa-solid fa-check"></i>' : task.status === 'ongoing' ? '<i class="fa-solid fa-hourglass-half"></i>' : '<i class="fa-solid fa-xmark"></i>';
+        const taskDate = new Date(task.date);
+        const formattedDate = taskDate.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        const formattedTime = `${taskDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })} PHT`;
+        const notificationHTML = task.hasNewComments ? `<div class="comment-notification"><i class="fa-solid fa-bell"></i><span>New Comment</span></div>` : '';
+        const cardHTML = `
+            <div class="timeline-card">
+                <div class="card-pointer"></div>
+                <div class="date-mobile">${formattedDate} &ndash; ${formattedTime}</div>
+                <h3 class="text-xl font-semibold text-white">${task.title}</h3>
+                <p class="mt-2 text-gray-300 break-words">${task.description}</p>
+                <div class="mt-4 text-sm text-gray-400">Remarks: ${task.remarks || 'No remarks.'}</div>
+                <div class="card-footer">
+                    <button class="open-modal-btn" data-image-url="${task.media_url || ''}" data-task-id="${task.id}">
+                        ${task.media_url ? 'View Media' : 'No Media'}
+                    </button>
+                    ${notificationHTML}
+                </div>
+            </div>`;
+        
+        const dateTimeHTML = `<div class="timeline-date-time">${formattedDate}<br/>${formattedTime}</div>`;
+        const timelineItem = document.createElement('div');
+        timelineItem.className = `timeline-item relative ${isOdd ? 'left-aligned' : 'right-aligned'}`;
+        timelineItem.setAttribute('data-aos', 'fade-up');
+        timelineItem.innerHTML = `
+            <div class="timeline-left-content">${isOdd ? cardHTML : dateTimeHTML}</div>
+            <div id="circle-${task.id}" class="timeline-circle"><span class="icon-span">${statusIconHtml}</span></div>
+            <div class="timeline-right-content">${isOdd ? dateTimeHTML : cardHTML}</div>`;
+        
+        timelineContainer.appendChild(timelineItem);
+    });
+    
+    document.querySelectorAll('.open-modal-btn').forEach(button => {
+        button.addEventListener('click', (event) => {
+            const { imageUrl, taskId } = event.currentTarget.dataset;
+            openModal(imageUrl, taskId);
+        });
+    });
+    // --- NEW ANIMATION LOGIC ---
+    // 1. Animate the main line based on the container's scroll progress
+    gsap.to("#timeline-line", {
+        scrollTrigger: {
+            trigger: timelineContainer,
+            scrub: true,
+            start: "top top",
+            end: "bottom bottom"
+        },
+        height: "100%",
+        ease: "none"
+    });
+    // 2. Animate each circle individually based on its own position
+    document.querySelectorAll('.timeline-circle').forEach((circle, index) => {
+        const task = hardcodedTasks[index];
+        const iconSpan = circle.querySelector('.icon-span');
+        const bgColor = task.status === 'finish' ? "#3B82F6" : task.status === 'ongoing' ? "#FBBF24" : "#EF4444";
+        if (index === 0 && task.status === 'ongoing') {
+            gsap.to(circle, { backgroundColor: bgColor, scale: 1.25, duration: 0.5 });
+            gsap.to(iconSpan, { opacity: 1, duration: 0.5 });
+        } else {
+            ScrollTrigger.create({
+                trigger: circle,
+                start: "top center",
+                end: "bottom center",
+                onEnter: () => {
+                    gsap.to(circle, { backgroundColor: bgColor, scale: 1.25 });
+                    gsap.to(iconSpan, { opacity: 1 });
+                },
+                onLeaveBack: () => {
+                    gsap.to(circle, { backgroundColor: '#4b5563', scale: 1 });
+                    gsap.to(iconSpan, { opacity: 0 });
+                }
+            });
+        }
+    });
+}
+document.addEventListener('DOMContentLoaded', () => {
+    buildAndAnimateTimeline();
+});

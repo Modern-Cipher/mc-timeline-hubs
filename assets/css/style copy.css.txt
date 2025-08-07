@@ -1,0 +1,133 @@
+/* --- Base Styles (Permanent Dark Mode) --- */
+.timeline-item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 6rem;
+}
+.timeline-circle {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: #4b5563;
+    border: 4px solid #111827;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.timeline-circle .icon-span {
+    opacity: 0;
+    color: white;
+    font-size: 1.25rem;
+    transition: opacity 0.3s ease-in-out;
+}
+.timeline-left-content, .timeline-right-content {
+    width: 50%;
+    box-sizing: border-box;
+}
+.timeline-left-content { padding-right: 40px; text-align: right; }
+.timeline-right-content { padding-left: 40px; text-align: left; }
+.timeline-card {
+    position: relative;
+    background: #1f2937;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    display: inline-block;
+    text-align: left;
+    width: 100%;
+    max-width: 300px;
+    overflow-x: hidden;
+}
+.timeline-date-time {
+    padding: 1rem 0;
+    display: inline-block;
+    color: #9ca3af;
+}
+.date-mobile, .card-pointer {
+    display: none;
+}
+/* --- Card Footer & Notification Styles --- */
+.card-footer { margin-top: 1rem; display: flex; align-items: center; gap: 1rem; }
+.open-modal-btn {
+    padding: 0.5rem 1rem; color: white; font-weight: bold; border-radius: 0.5rem;
+    transition: all 0.3s; flex-shrink: 0; border: none; background-image: linear-gradient(to right, #3b82f6, #6366f1);
+}
+.open-modal-btn[data-image-url=""] { background-image: none; background-color: #6b7280; cursor: not-allowed; }
+.comment-notification {
+    display: flex; align-items: center; gap: 0.5rem; color: #f59e0b; font-size: 0.875rem; animation: pulse-notification 2s infinite;
+}
+@keyframes pulse-notification {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+/* --- Comment Bubble Styles --- */
+.comment-bubble { padding: 0.75rem 1rem; border-radius: 0.75rem; max-width: 85%; }
+.client-comment { background-color: #3730A3; color: #E0E7FF; border-bottom-left-radius: 0; align-self: flex-start; }
+.dev-comment { background-color: #374151; color: #E5E7EB; border-bottom-right-radius: 0; align-self: flex-end; margin-left: auto; }
+/* --- FINAL MOBILE LAYOUT --- */
+@media (max-width: 768px) {
+    #timeline-background-line, #timeline-line {
+        left: 2.5rem;
+        transform: translateX(-50%);
+    }
+    
+    .timeline-item {
+        justify-content: flex-start;
+        padding-left: 4rem;
+        margin-bottom: 1rem !important;
+    }
+    
+    .timeline-circle {
+        left: 1.5rem;
+        top: 1.25rem;
+    }
+    .timeline-date-time,
+    .timeline-item.right-aligned .timeline-left-content {
+        display: none;
+    }
+    .timeline-item.left-aligned .timeline-right-content {
+        display: none;
+    }
+    
+    .timeline-left-content {
+        width: 100%;
+        padding-right: 0;
+    }
+    
+    .date-mobile {
+        display: block;
+        color: #9ca3af;
+        font-size: 0.8rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+    .timeline-card {
+        width: 300px;
+        padding: 1rem;
+        margin-left: -0.5rem;
+    }
+    .card-pointer {
+        display: block;
+        position: absolute;
+        top: 1.5rem;
+        left: -0.5rem;
+        width: 0;
+        height: 0;
+        border-top: 0.5rem solid transparent;
+        border-bottom: 0.5rem solid transparent;
+        border-right: 0.5rem solid #1f2937;
+    }
+    .card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+}

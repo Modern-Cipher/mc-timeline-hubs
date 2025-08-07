@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Timeline Hub</title>
+    <link rel="icon" href="assets/images/mdc.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="bg-gray-900 font-sans text-gray-200">
+    <header class="bg-gray-800 shadow-md py-4 px-6 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-white">Admin Management Panel</h1>
+        <a href="index.html" class="text-blue-400 hover:text-blue-300">← Back to Timeline</a>
+    </header>
+
+    <main class="container mx-auto p-6 space-y-12">
+        <!-- Project Management Section -->
+        <section id="project-management">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-2">
+                <h2 class="text-3xl font-bold">Projects</h2>
+                <button id="add-project-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Create New Project
+                </button>
+            </div>
+            <div id="projects-table-container" class="overflow-x-auto bg-gray-800 rounded-lg shadow-lg">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="p-4">Project Title</th>
+                            <th class="p-4">Shareable Link</th>
+                            <th class="p-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projects-table-body">
+                        <!-- Project rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Timeline Task Management Section -->
+        <section id="task-management" class="hidden">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-2">
+                <h2 class="text-3xl font-bold">Tasks for <span id="current-project-title" class="text-blue-400"></span></h2>
+                <button id="add-task-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Add New Task
+                </button>
+            </div>
+            <div class="overflow-x-auto bg-gray-800 rounded-lg shadow-lg">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="p-4">Title</th>
+                            <th class="p-4">Date</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks-table-body">
+                        <!-- Task rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- User Management Section -->
+        <section id="user-management">
+            <h2 class="text-3xl font-bold mb-6 border-b border-gray-700 pb-2">User Accounts (All Projects)</h2>
+            <div class="overflow-x-auto bg-gray-800 rounded-lg shadow-lg">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="p-4">Username</th>
+                            <th class="p-4">Designation</th>
+                            <th class="p-4">Last IP Address</th>
+                            <th class="p-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- User rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Modal (for Add/Edit) -->
+    <div id="project-modal" class="fixed inset-0 z-[70] hidden bg-black bg-opacity-75 flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-2xl w-full max-w-2xl relative">
+            <button id="close-project-modal" class="absolute top-2 right-2 text-gray-400 text-3xl p-2">&times;</button>
+            <h2 id="project-modal-title" class="text-2xl font-bold text-white mb-6">Create New Project</h2>
+            <form id="project-form" class="space-y-4">
+                <input type="hidden" id="project-id">
+                <div>
+                    <label for="project-title-input" class="block mb-1">Project Title</label>
+                    <input type="text" id="project-title-input" class="w-full p-2 bg-gray-700 rounded" required>
+                </div>
+                <div>
+                    <label for="project-description-input" class="block mb-1">Project Description</label>
+                    <textarea id="project-description-input" class="w-full p-2 bg-gray-700 rounded" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="w-full mt-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg font-bold">Save Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal (for Add/Edit) -->
+    <div id="task-modal" class="fixed inset-0 z-[70] hidden bg-black bg-opacity-75 flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-2xl w-full max-w-2xl relative">
+            <button id="close-task-modal" class="absolute top-2 right-2 text-gray-400 text-3xl p-2">&times;</button>
+            <h2 id="task-modal-title" class="text-2xl font-bold text-white mb-6">Add New Task</h2>
+            <form id="task-form" class="space-y-4">
+                <input type="hidden" id="task-id">
+                <div>
+                    <label for="task-title" class="block mb-1">Title</label>
+                    <input type="text" id="task-title" class="w-full p-2 bg-gray-700 rounded" required>
+                </div>
+                <div>
+                    <label for="task-description" class="block mb-1">Description</label>
+                    <textarea id="task-description" class="w-full p-2 bg-gray-700 rounded" rows="3" required></textarea>
+                </div>
+                <div>
+                    <label for="task-remarks" class="block mb-1">Remarks</label>
+                    <input type="text" id="task-remarks" class="w-full p-2 bg-gray-700 rounded">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="task-date" class="block mb-1">Date</label>
+                        <input type="datetime-local" id="task-date" class="w-full p-2 bg-gray-700 rounded" required>
+                    </div>
+                    <div>
+                        <label for="task-status" class="block mb-1">Status</label>
+                        <select id="task-status" class="w-full p-2 bg-gray-700 rounded">
+                            <option value="pending">Pending</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="finish">Finish</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full mt-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg font-bold">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

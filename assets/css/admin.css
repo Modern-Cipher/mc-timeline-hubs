@@ -1,0 +1,37 @@
+/* Styles specific to admin.html */
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid #374151; /* gray-700 */
+}
+
+tbody tr:hover {
+    background-color: #1f2937; /* gray-800 */
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 9999px;
+    width: 2.5rem;
+    height: 2.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.action-btn.edit {
+    color: #60a5fa; /* blue-400 */
+}
+.action-btn.edit:hover {
+    background-color: rgba(96, 165, 250, 0.1);
+}
+
+.action-btn.delete {
+    color: #f87171; /* red-400 */
+}
+.action-btn.delete:hover {
+    background-color: rgba(248, 113, 113, 0.1);
+}

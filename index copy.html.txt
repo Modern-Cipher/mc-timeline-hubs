@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web App Development Timeline</title>
+    
+    <link rel="icon" href="assets/images/mdc.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-900 font-sans text-gray-200">
+    <header class="sticky top-0 z-50 bg-gray-800 shadow-md py-3 px-4 flex justify-between items-center">
+        <div class="header-logo">
+            <img src="assets/images/mc.png" alt="Brand Logo" class="h-10">
+        </div>
+        
+        <div class="text-center">
+            <h1 id="project-title" class="text-xl sm:text-3xl font-extrabold text-white">Web App Development Timeline</h1>
+            <p id="project-description" class="hidden sm:block mt-1 text-sm text-gray-400">An 8-week roadmap from planning to deployment.</p>
+        </div>
+        <div class="w-10 h-10"></div>
+    </header>
+    <div class="text-center mt-6 mb-8 text-gray-400">
+        <p>Starts here</p>
+        <p id="current-date-ph"></p>
+    </div>
+    <div class="relative w-full max-w-4xl mx-auto px-4 py-12">
+        <div id="timeline-background-line" class="absolute inset-y-0 left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700"></div>
+        <div id="timeline-line" class="absolute inset-y-0 left-1/2 transform -translate-x-1/2 w-0.5 bg-gradient-to-b from-blue-400 to-blue-600" style="height: 0;"></div>
+        
+        <div class="relative z-10 space-y-12" id="timeline-container">
+        </div>
+    </div>
+    
+    <div id="image-modal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-75 flex items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full mx-auto bg-gray-800 rounded-lg shadow-lg flex flex-col max-h-[90vh]">
+            <button id="close-modal" class="absolute top-2 right-2 text-gray-300 text-3xl font-bold p-2 z-10">&times;</button>
+            
+            <div class="flex-shrink-0">
+                <img id="modal-image" src="" alt="Preview" class="w-full h-auto object-contain max-h-64 bg-gray-700">
+                <div id="no-image-placeholder" class="p-8 text-center text-gray-400 hidden">
+                    <i class="fa-solid fa-image-slash text-6xl"></i>
+                    <p class="mt-4 text-lg">No image available for this task.</p>
+                </div>
+            </div>
+            <div class="flex-grow p-6 flex flex-col overflow-hidden">
+                <h3 class="text-2xl font-bold text-white mb-4 flex-shrink-0">Comments</h3>
+                <div id="comments-list" class="flex-grow flex flex-col space-y-4 overflow-y-auto pr-2 mb-4">
+                </div>
+                <form id="comment-form" class="flex-shrink-0">
+                    <textarea class="w-full p-2 border border-gray-600 bg-gray-700 rounded-lg" rows="3" placeholder="Add your comments here..."></textarea>
+                    <button type="submit" class="mt-4 w-full px-4 py-2 text-white font-bold rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 transition-colors duration-300">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="min-h-[50vh]"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

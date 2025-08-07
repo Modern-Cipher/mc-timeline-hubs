@@ -1,0 +1,250 @@
+/* --- Base Styles (Permanent Dark Mode) --- */
+.timeline-item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 6rem;
+}
+.timeline-circle {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: #4b5563;
+    border: 4px solid #111827;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.timeline-circle .icon-span {
+    opacity: 0;
+    color: white;
+    font-size: 1.25rem;
+    transition: opacity 0.3s ease-in-out;
+}
+.timeline-left-content, .timeline-right-content {
+    width: 50%;
+    box-sizing: border-box;
+}
+.timeline-left-content { padding-right: 40px; text-align: right; }
+.timeline-right-content { padding-left: 40px; text-align: left; }
+.timeline-card {
+    position: relative;
+    background: #1f2937;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    display: inline-block;
+    text-align: left;
+    width: 100%;
+    max-width: 300px;
+}
+.timeline-date-time {
+    padding: 1rem 0;
+    display: inline-block;
+    color: #9ca3af;
+}
+.date-mobile, .card-pointer {
+    display: none;
+}
+/* --- Card Footer & Notification Styles (REVAMPED) --- */
+.card-footer { margin-top: 1rem; display: flex; align-items: center; gap: 1rem; }
+.open-modal-btn {
+    padding: 0.5rem 1rem; color: white; font-weight: bold; border-radius: 0.5rem;
+    transition: all 0.3s; flex-shrink: 0; border: none; background-image: linear-gradient(to right, #3b82f6, #6366f1);
+}
+.open-modal-btn[data-image-url=""] { background-image: none; background-color: #6b7280; cursor: not-allowed; }
+
+/* BAGONG STYLE PARA SA NOTIFICATION */
+.comment-notification {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background-color: #f59e0b;
+    color: white;
+    font-size: 0.875rem;
+    border-radius: 9999px;
+    border: 2px solid #1f2937;
+    animation: pulse-notification 2s infinite;
+    z-index: 20; /* TINAASAN ANG Z-INDEX */
+}
+.comment-notification .tooltip {
+    visibility: hidden;
+    width: 120px;
+    background-color: #111827;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.comment-notification:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+@keyframes pulse-notification {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+
+/* --- MESSENGER UI STYLES --- */
+#comments-list, #comment-text {
+    scrollbar-width: none;
+}
+#comments-list::-webkit-scrollbar, #comment-text::-webkit-scrollbar {
+    display: none;
+}
+.comment-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+}
+.comment-bubble {
+    max-width: 85%;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    word-wrap: break-word;
+    position: relative;
+}
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: bold;
+    font-size: 0.875rem;
+    color: #d1d5db;
+}
+.comment-author .designation {
+    font-weight: normal;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-left: 0.5rem;
+}
+.comment-content {
+    font-size: 0.9rem;
+}
+.comment-image-thumbnail {
+    max-width: 128px;
+    max-height: 128px;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    object-fit: cover;
+    border: 2px solid #4b5563;
+}
+.comment-timestamp {
+    font-size: 0.7rem;
+    text-align: right;
+    color: #9ca3af;
+    margin-top: 0.5rem;
+}
+
+/* My messages (right side) */
+.my-message {
+    align-self: flex-end;
+}
+.my-message .comment-bubble {
+    background-color: #2563eb; /* ASUL NA KULAY */
+    color: white;
+    border-bottom-right-radius: 0.25rem;
+}
+
+/* Other users' messages (left side) */
+.other-message {
+    align-self: flex-start;
+}
+.other-message .comment-bubble {
+    background-color: #374151; /* GRAY NA KULAY */
+    color: #e5e7eb;
+    border-bottom-left-radius: 0.25rem;
+}
+
+/* Three-dot Action Menu */
+.action-menu-trigger {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0.25rem;
+    position: relative;
+}
+.action-dropdown {
+    position: absolute;
+    top: 25px;
+    right: 0;
+    background-color: #1f2937;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 10;
+    overflow: hidden;
+    display: none;
+}
+.action-dropdown-btn {
+    background: none;
+    border: none;
+    color: #d1d5db;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-size: 0.875rem;
+}
+.action-dropdown-btn:hover {
+    background-color: #4b5563;
+}
+
+/* --- MOBILE LAYOUT --- */
+@media (max-width: 768px) {
+    #timeline-background-line, #timeline-line { left: 2.5rem; transform: translateX(-50%); }
+    .timeline-circle { left: 1.5rem; top: 1.25rem; }
+    .date-mobile { display: block; color: #9ca3af; font-size: 0.8rem; margin-bottom: 0.75rem; font-weight: 600; }
+    .card-pointer { display: block; position: absolute; top: 1.5rem; left: -0.5rem; width: 0; height: 0; border-top: 0.5rem solid transparent; border-bottom: 0.5rem solid transparent; border-right: 0.5rem solid #1f2937; }
+    .card-footer { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .timeline-item {
+        justify-content: flex-start;
+        padding-left: 4rem;
+        padding-right: 0;
+        margin-bottom: 2rem !important;
+    }
+    .timeline-date-time,
+    .timeline-item.right-aligned .timeline-left-content,
+    .timeline-item.left-aligned .timeline-right-content {
+        display: none;
+    }
+    .timeline-left-content, .timeline-right-content {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+        text-align: left;
+    }
+    .timeline-card {
+        display: block;
+        width: 100%;
+        max-width: none;
+        padding: 1rem;
+        margin-left: -0.5rem;
+    }
+}
