@@ -48,7 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
             snapshot.forEach(doc => {
                 const project = doc.data();
                 const tr = document.createElement('tr');
-                const shareLink = `${window.location.origin}/index.html?project=${doc.id}`;
+                
+                // === ITO ANG MAHALAGANG PAGBABAGO (GITHUB PAGES LINK FIX) ===
+                const path = window.location.pathname.split('/').slice(0, -1).join('/');
+                const shareLink = `${window.location.origin}${path}/index.html?project=${doc.id}`;
+                // ==========================================================
+
                 tr.innerHTML = `
                     <td class="p-4 font-bold">${project.title}</td>
                     <td class="p-4"><input type="text" value="${shareLink}" class="bg-gray-700 p-1 rounded w-full" readonly></td>
